@@ -1,97 +1,150 @@
+:root {
+    --background: #101114;
+    --primary-color: #1c1d20;
+    --secondary-color: #4a4d57;
+    --accent-color: #00ffc4;
+    --text-color: #f9f9f9;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
 }
 
-.todoContainer {
-    background: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 400px;
-    margin: 20px auto;
-}
-
-.todoHeader {
-    font-size: 24px;
-    margin-bottom: 20px;
-    color: #333;
-    text-align: center;
-}
-
-.todoInput {
-    width: calc(100% - 60px);
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-.todoButton {
-    padding: 10px 15px;
-    margin-left: 10px;
-    border: none;
-    background-color: #28a745;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.todoButton:hover {
-    background-color: #218838;
-}
-
-.todoList {
-    list-style: none;
-    margin-top: 20px;
-}
-
-.todoItem {
-    padding: 10px;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.todoItem:last-child {
-    border-bottom: none;
-}
-
-.todoItem.completed {
-    text-decoration: line-through;
-    color: #888;
-}
-
-.todoItem button {
-    background: none;
-    border: none;
-    color: #dc3545;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.todoItem button:hover {
-    color: #c82333;
-}
-
-.todoItem span {
-    flex-grow: 1;
-    text-align: left;
-    cursor: pointer;
+html {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16pt;
+    color: var(--text-color);
 }
 
 body {
-    background-color: #f0f2f5;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.todoItem span:hover {
-    color: #007bff;
+h1 {
+    margin: 40px 0 20px;
+    font-size: 3em;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--accent-color);
 }
 
-.todoItem span:active {
-    color: #0056b3;
+.wrapper {
+    width: 700px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+form {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.input {
+    box-sizing: border-box;
+    padding: 14px 20px;
+    width: 100%;
+    border: 2px solid var(--secondary-color);
+    border-radius: 100px;
+    font: inherit;
+
+    color: black;
+    caret-color: var(--accent-color);
+}
+
+.button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--accent-color);
+    height: 100%;
+    padding: 0 30px;
+    border: none;
+    border-radius: 100px;
+    font: inherit;
+    color: var(--background);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.todo {
+    margin-bottom: 10px;
+    padding: 10px 16px;
+    background-color: var(--primary-color);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    transition: .3s;
+}
+
+.todo:hover {
+    background-color: #2a2b30;
+}
+
+.todo.fadeOut {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.todoText {
+    padding: 15px;
+    flex-grow: 1;
+    transition: 0.4s;
+    word-wrap: break-word;
+
+    overflow-wrap: break-word;
+
+}
+
+.deleteButton {
+    padding: 3px;
+    background: none;
+    border: none;
+    display: flex;
+    cursor: pointer;
+}
+
+.deleteButton:hover svg {
+    fill: red;
+}
+
+.customCheckbox {
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    min-width: 20px;
+    min-height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transition: .4s;
+    cursor: pointer;
+}
+
+input[type='checkbox'] {
+    display: none;
+}
+
+input[type='checkbox']:checked~.customCheckbox {
+    background-color: var(--accent-color);
+}
+
+input[type='checkbox']:checked~.customCheckbox svg {
+    fill: var(--primary-color);
+}
+
+input[type='checkbox']:checked~.todoText {
+    text-decoration: line-through;
+    color: var(--secondary-color);
 }
